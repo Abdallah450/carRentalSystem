@@ -1,0 +1,46 @@
+@model IEnumerable<CarRentalApp.Models.Car>
+
+@{
+    ViewData["Title"] = "Available Cars";
+}
+
+<div class="text-center mb-5">
+    <h1 class="display-4 font-weight-bold">Find Your Perfect Ride</h1>
+    <p class="lead text-muted">Browse our premium collection of cars available for rent.</p>
+</div>
+
+<div class="row">
+    @foreach (var car in Model)
+    {
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-sm h-100 border-0 rounded-lg">
+                <img src="@(string.IsNullOrEmpty(car.ImageUrl) ? "https://via.placeholder.com/300x200?text=Car+Image" : car.ImageUrl)" class="card-img-top" alt="@car.Make @car.Model" style="height: 200px; object-fit: cover; border-top-left-radius: 8px; border-top-right-radius: 8px;">
+                <div class="card-body">
+                    <h5 class="card-title font-weight-bold">@car.Make @car.Model (@car.Year)</h5>
+                    <p class="card-text text-muted mb-2">License: @car.LicensePlate</p>
+                    <h4 class="text-primary font-weight-bold mb-3">$@car.DailyRate <small class="text-muted font-weight-normal" style="font-size: 14px;">/ day</small></h4>
+                    
+                    @if (User.Identity != null && User.Identity.IsAuthenticated)
+                    {
+                        var role = User.FindFirst(System.Security.Claims.ClaimTypes.Role)?.Value;
+                        if (role == "Client")
+                        {
+                            <a asp-controller="Client" asp-action="Book" asp-route-id="@car.Id" class="btn btn-primary w-100">Book Now</a>
+                        }
+                    }
+                    else
+                    {
+                        <a asp-controller="Auth" asp-action="Login" class="btn btn-outline-primary w-100">Login to Book</a>
+                    }
+                </div>
+            </div>
+        </div>
+    }
+
+    @if (!Model.Any())
+    {
+        <div class="col-12 text-center">
+            <div class="alert alert-info">No cars are currently available.</div>
+        </div>
+    }
+</div>

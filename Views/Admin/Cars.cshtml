@@ -1,0 +1,44 @@
+@model IEnumerable<CarRentalApp.Models.Car>
+
+@{
+    ViewData["Title"] = "Manage Cars";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Manage Cars</h2>
+    <a asp-action="AddCar" class="btn btn-success font-weight-bold">+ Add New Car</a>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-hover table-striped shadow-sm rounded-lg overflow-hidden">
+        <thead class="bg-dark text-white">
+            <tr>
+                <th>Make & Model</th>
+                <th>Year</th>
+                <th>License Plate</th>
+                <th>Daily Rate</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var car in Model)
+            {
+                <tr>
+                    <td class="align-middle"><strong>@car.Make @car.Model</strong></td>
+                    <td class="align-middle">@car.Year</td>
+                    <td class="align-middle">@car.LicensePlate</td>
+                    <td class="align-middle font-weight-bold text-primary">$@car.DailyRate</td>
+                    <td class="align-middle">
+                        <span class="badge @(car.IsAvailable ? "bg-success" : "bg-danger")">
+                            @(car.IsAvailable ? "Available" : "Rented")
+                        </span>
+                    </td>
+                    <td class="align-middle">
+                        <a asp-action="DeleteCar" asp-route-id="@car.Id" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure you want to delete this car?');">Delete</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

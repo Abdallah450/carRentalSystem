@@ -1,0 +1,41 @@
+@{
+    ViewData["Title"] = "My Rentals";
+    var rentals = ViewBag.Rentals as IEnumerable<dynamic>;
+}
+
+<h2 class="mb-4">My Rentals</h2>
+
+@if (rentals != null && rentals.Any())
+{
+    <div class="table-responsive">
+        <table class="table table-hover table-striped shadow-sm rounded-lg overflow-hidden">
+            <thead class="bg-primary text-white">
+                <tr>
+                    <th>Car</th>
+                    <th>Start Date</th>
+                    <th>End Date</th>
+                    <th>Total Cost</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var r in rentals)
+                {
+                    <tr>
+                        <td class="align-middle"><strong>@r.CarMake @r.CarModel</strong></td>
+                        <td class="align-middle">@r.StartDate.ToShortDateString()</td>
+                        <td class="align-middle">@r.EndDate.ToShortDateString()</td>
+                        <td class="align-middle font-weight-bold text-success">$@r.TotalCost</td>
+                        <td class="align-middle">
+                            <span class="badge @(r.Status == "Active" ? "bg-success" : (r.Status == "Pending" ? "bg-warning" : "bg-secondary"))">@r.Status</span>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+else
+{
+    <div class="alert alert-info">You have no rental history. <a asp-controller="Home" asp-action="Index">Book a car now!</a></div>
+}

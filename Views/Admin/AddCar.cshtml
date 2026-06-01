@@ -1,0 +1,60 @@
+@model CarRentalApp.Models.Car
+
+@{
+    ViewData["Title"] = "Add New Car";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-sm border-0 rounded-lg mt-4">
+            <div class="card-header bg-dark text-white">
+                <h4 class="mb-0">Add New Car</h4>
+            </div>
+            <div class="card-body p-4">
+                <form asp-action="AddCar" method="post">
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                    
+                    <div class="form-group mb-3">
+                        <label asp-for="Make" class="form-label font-weight-bold">Make</label>
+                        <input asp-for="Make" class="form-control" placeholder="e.g. Toyota" required />
+                        <span asp-validation-for="Make" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label asp-for="Model" class="form-label font-weight-bold">Model</label>
+                        <input asp-for="Model" class="form-control" placeholder="e.g. Camry" required />
+                        <span asp-validation-for="Model" class="text-danger"></span>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6 form-group">
+                            <label asp-for="Year" class="form-label font-weight-bold">Year</label>
+                            <input asp-for="Year" class="form-control" type="number" min="1900" max="2100" required />
+                            <span asp-validation-for="Year" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-6 form-group">
+                            <label asp-for="LicensePlate" class="form-label font-weight-bold">License Plate</label>
+                            <input asp-for="LicensePlate" class="form-control" required />
+                            <span asp-validation-for="LicensePlate" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label asp-for="DailyRate" class="form-label font-weight-bold">Daily Rate ($)</label>
+                        <input asp-for="DailyRate" class="form-control" type="number" step="0.01" required />
+                        <span asp-validation-for="DailyRate" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group mb-4">
+                        <label asp-for="ImageUrl" class="form-label font-weight-bold">Image URL (Optional)</label>
+                        <input asp-for="ImageUrl" class="form-control" placeholder="https://..." />
+                        <span asp-validation-for="ImageUrl" class="text-danger"></span>
+                    </div>
+
+                    <button type="submit" class="btn btn-dark w-100 btn-lg">Add Car</button>
+                    <a asp-action="Cars" class="btn btn-outline-secondary w-100 mt-2">Cancel</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
